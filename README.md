@@ -6,6 +6,12 @@ Did a Stripe Checkout event arrive twice? Did your workflow record one fulfilmen
 
 [Open the Actor and input schema](https://apify.com/satisfied_laptop/webhook-incident-reconciliation) · [Connect your agent via MCP](https://apify.com/satisfied_laptop/webhook-incident-reconciliation/api/mcp)
 
+### Prepare a Stripe Checkout incident
+
+[Download the free CSV preparation kit](https://github.com/anytine123/webhook-incident-reconciliation-guide/releases/tag/buyer-kit-v1) if you have Checkout delivery logs and the corresponding fulfilment records. The kit includes a fictional example and runs locally. It prepares the input without uploading data or starting an order.
+
+For a real incident, review the prepared input, enable Restricted access and authorize one report. The product fee is $1 per completed supported report, including a no-issue or inconclusive result. Apify platform usage may apply.
+
 ## Inspect the fixed example
 
 The example has two deliveries for the same checkout event and one successful effect. Run the exact unchanged input below to inspect the demonstration: it requests zero product-fee events. Platform usage may still apply. Its result is one `SYNTHETIC_EXAMPLE` dataset row, not a paid `REPORT` or `OUTPUT` receipt. Modified inputs with `exampleOnly: true` are refused.
