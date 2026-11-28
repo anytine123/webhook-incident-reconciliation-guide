@@ -1,0 +1,403 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Stripe Checkout Webhook Reconciliation",
+    "version": "1.0.0",
+    "description": "Compare caller-authorized, normalized checkout.session.completed deliveries with corresponding fulfilment records. A completed supported real report costs USD 1, including no-issue or inconclusive results. Apify platform usage may also apply. Configure Restricted resource access before uploading. This buyer workflow covers one asynchronous real order and recovery of its original report. Use the linked guide and offline kit for the fixed example."
+  },
+  "externalDocs": {
+    "description": "Buyer guide, offline example, full request and report schemas, and MCP setup",
+    "url": "https://github.com/anytine123/webhook-incident-reconciliation-guide"
+  },
+  "servers": [
+    {
+      "url": "https://api.apify.com/v2"
+    }
+  ],
+  "security": [
+    {
+      "buyerBearer": []
+    }
+  ],
+  "paths": {
+    "/actors/hdt5vxJrFT8dwlaIf/runs": {
+      "post": {
+        "operationId": "orderWebhookReport",
+        "summary": "Order one potentially billable Webhook report",
+        "description": "Submit only under the buyer's existing spending authority after checking the current offer and configuring Restricted access for the run and its storage. Send once and persist data.id. A reused requestId does not deduplicate orders. If the response is lost, reconcile account run history before considering another order. Use the buyer guide’s maxTotalChargeUsd=1 run setting. A completed supported report costs USD 1. Check applicable platform usage and post-run retrieval costs before ordering.",
+        "x-openai-isConsequential": true,
+        "parameters": [
+          {
+            "name": "build",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "qa-r6"
+              ],
+              "default": "qa-r6"
+            }
+          },
+          {
+            "name": "memory",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                256
+              ],
+              "default": 256
+            }
+          },
+          {
+            "name": "timeout",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                120
+              ],
+              "default": 120
+            }
+          },
+          {
+            "name": "maxTotalChargeUsd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1
+              ],
+              "default": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Order"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Run created. Save its data.id immediately.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Inspect the original run or account history if the outcome is uncertain. A failed read or a lost response does not authorize a new order."
+          }
+        }
+      }
+    },
+    "/actor-runs/{runId}": {
+      "get": {
+        "operationId": "readOriginalRun",
+        "summary": "Get the original run and its storage ID",
+        "description": "Look up the saved run ID. Use the default key-value store of that run for both records.",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "description": "Original run ID returned by this order.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated result from Apify.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Inspect the original run or account history if the outcome is uncertain. A failed read or a lost response does not authorize a new order."
+          }
+        }
+      }
+    },
+    "/key-value-stores/{storeId}/records/REPORT": {
+      "get": {
+        "operationId": "getOriginalReport",
+        "summary": "Read the original report",
+        "description": "REPORT can exist before billing completes. Also retrieve OUTPUT from this same store.",
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "path",
+            "required": true,
+            "description": "The original run's defaultKeyValueStoreId.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated result from Apify.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Inspect the original run or account history if the outcome is uncertain. A failed read or a lost response does not authorize a new order."
+          }
+        }
+      }
+    },
+    "/key-value-stores/{storeId}/records/OUTPUT": {
+      "get": {
+        "operationId": "getOriginalReceipt",
+        "summary": "Read the completion and billing receipt",
+        "description": "For a paid completion, verify COMPLETE, the exact integer confirmed event count of one, and matching run, request and report identifiers across the original run, REPORT and OUTPUT. For an uncertain charge, recover against the same order. A missing or uncertain receipt calls for reconciling the original order. It does not authorize another order.",
+        "parameters": [
+          {
+            "name": "storeId",
+            "in": "path",
+            "required": true,
+            "description": "The original run's defaultKeyValueStoreId.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated result from Apify.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Inspect the original run or account history if the outcome is uncertain. A failed read or a lost response does not authorize a new order."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "buyerBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Use the buyer's own Apify token in the Authorization header."
+      }
+    },
+    "schemas": {
+      "Order": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_-]{8,80}$"
+          },
+          "incidentJson": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 131072,
+            "description": "JSON-encoded normalized incident, up to 131072 UTF-8 bytes both raw and canonical. Use the buyer guide for the inner schema and the offline kit to prepare it. Use opaque references and omit personal data, credentials, signatures and raw webhook payloads."
+          },
+          "privateAccessAcknowledged": {
+            "type": "boolean",
+            "enum": [
+              true
+            ],
+            "description": "Set true only after enabling Restricted access for the run and keeping storage unshared."
+          },
+          "exampleOnly": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "incidentJson",
+          "privateAccessAcknowledged"
+        ],
+        "additionalProperties": false
+      },
+      "RunEnvelope": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string"
+              },
+              "defaultKeyValueStoreId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "Report": {
+        "description": "Selected fields for matching the original report. The guide contains the full schema.",
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "request_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "proof": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "report_id",
+          "run_id",
+          "request_id",
+          "body_sha256",
+          "request_sha256",
+          "proof"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETE"
+            ]
+          },
+          "report": {
+            "$ref": "#/components/schemas/Report"
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "event": {
+                "type": "string",
+                "enum": [
+                  "incident-report"
+                ]
+              },
+              "confirmed_event_count": {
+                "type": "integer",
+                "enum": [
+                  1
+                ]
+              },
+              "event_price_usd": {
+                "type": "string",
+                "enum": [
+                  "1.00"
+                ]
+              },
+              "product_event_usd": {
+                "type": "string",
+                "enum": [
+                  "1.00"
+                ]
+              },
+              "scope": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "event",
+              "confirmed_event_count",
+              "event_price_usd",
+              "product_event_usd",
+              "scope"
+            ]
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_key": {
+                "type": "string",
+                "enum": [
+                  "OUTPUT"
+                ]
+              },
+              "instruction": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "run_id",
+              "record_key",
+              "instruction"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "report",
+          "billing",
+          "recovery"
+        ],
+        "description": "Selected fields for checking paid completion. Apply the full buyer-guide receipt schema and verify original run, request and report bindings before treating an order as paid and delivered."
+      }
+    }
+  }
+}
