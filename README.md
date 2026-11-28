@@ -14,6 +14,24 @@ Agents investigating a repeated Stripe Checkout event can [inspect or import the
 
 For a real incident, review the prepared input, enable Restricted access and authorize one report. The product fee is $1 per completed supported report, including a no-issue or inconclusive result. Apify platform usage may apply.
 
+## Try the mock quickstart
+
+[Download the mock quickstart ZIP](https://github.com/anytine123/webhook-incident-reconciliation-guide/releases/download/mock-quickstart-v1/webhook-mock-quickstart.zip).
+
+Extract the Webhook mock quickstart ZIP, open the extracted folder and run:
+
+```sh
+python3 demo.py
+```
+
+The mock uses synthetic input and needs no API key, network access or payment. It prints three traces:
+
+- An intentional mock order with a matched original report and completion receipt.
+- A delayed receipt that is retrieved with GETs from the same original store.
+- An ambiguous POST that stops after one attempt. Recover the original run ID before considering another real order.
+
+For real orders, a supported completed report costs US$1. Apify platform fees may apply.
+
 ## Inspect the fixed example
 
 The example has two deliveries for the same checkout event and one successful effect. Run the exact unchanged input below to inspect the demonstration: it requests zero product-fee events. Platform usage may still apply. Its result is one `SYNTHETIC_EXAMPLE` dataset row, not a paid `REPORT` or `OUTPUT` receipt. Modified inputs with `exampleOnly: true` are refused.
