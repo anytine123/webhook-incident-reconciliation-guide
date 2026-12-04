@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Stripe Checkout Webhook Reconciliation",
-    "version": "1.0.0",
-    "description": "Compare caller-authorized, normalized checkout.session.completed deliveries with corresponding fulfilment records. A completed supported real report costs USD 1, including no-issue or inconclusive results. Apify platform usage may also apply. Configure Restricted resource access before uploading. This buyer workflow covers one asynchronous real order and recovery of its original report. Use the linked guide and offline kit for the fixed example."
+    "version": "1.1.0",
+    "description": "Compare caller-authorized, normalized checkout.session.completed deliveries with corresponding fulfilment records. A completed supported real report costs USD 1, including no-issue or inconclusive results. The Store pricing tab showed run platform costs included on 4 December 2026. Use getWebhookOffer and the current pricing tab before ordering. Later storage and retrieval can have separate charges. Configure Restricted resource access before uploading. This buyer workflow covers one asynchronous real order and recovery of its original report. Use the linked guide and offline kit for the fixed example."
   },
   "externalDocs": {
     "description": "Buyer guide, offline example, full request and report schemas, and MCP setup",
@@ -20,11 +20,124 @@
     }
   ],
   "paths": {
+    "/actors/hdt5vxJrFT8dwlaIf": {
+      "get": {
+        "summary": "Check the current price before ordering",
+        "operationId": "getWebhookOffer",
+        "description": "Read the public offer without a token. For the intended start time, confirm a public, active Actor and the effective incident-report price in data.pricingInfos. Check the current price and platform-cost row on the linked Store pricing tab if the usage flag is missing. A true isPPEPlatformUsagePaidByUser means the buyer pays run usage separately. An absent or null flag leaves that question open in this response. If the current terms change, resolve them before using the order template. The run limit applies to one run. Budget separately for any post-run storage and retrieval that the buyer's plan charges.",
+        "externalDocs": {
+          "description": "Current Webhook offer in Apify Store",
+          "url": "https://apify.com/satisfied_laptop/webhook-incident-reconciliation/pricing"
+        },
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public Actor metadata. This view describes the fields needed to evaluate this offer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "isPublic"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "enum": [
+                            "hdt5vxJrFT8dwlaIf"
+                          ]
+                        },
+                        "isPublic": {
+                          "type": "boolean"
+                        },
+                        "isDeprecated": {
+                          "type": "boolean"
+                        },
+                        "pricingInfos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "startedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "pricingModel": {
+                                "type": "string"
+                              },
+                              "minimalMaxTotalChargeUsd": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "isPPEPlatformUsagePaidByUser": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "pricingPerEvent": {
+                                "type": "object",
+                                "properties": {
+                                  "actorChargeEvents": {
+                                    "type": "object",
+                                    "additionalProperties": {
+                                      "type": "object",
+                                      "properties": {
+                                        "eventTitle": {
+                                          "type": "string"
+                                        },
+                                        "eventPriceUsd": {
+                                          "type": "number"
+                                        },
+                                        "eventTieredPricingUsd": {
+                                          "type": "object",
+                                          "additionalProperties": {
+                                            "type": "object",
+                                            "required": [
+                                              "tieredEventPriceUsd"
+                                            ],
+                                            "properties": {
+                                              "tieredEventPriceUsd": {
+                                                "type": "number"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "isOneTimeEvent": {
+                                          "type": "boolean",
+                                          "nullable": true
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Offer unavailable. The current terms need verification before a purchase."
+          }
+        }
+      }
+    },
     "/actors/hdt5vxJrFT8dwlaIf/runs": {
       "post": {
         "operationId": "orderWebhookReport",
         "summary": "Order one potentially billable Webhook report",
-        "description": "Submit only under the buyer's existing spending authority after checking the current offer and configuring Restricted access for the run and its storage. Send once and persist data.id. A reused requestId does not deduplicate orders. If the response is lost, reconcile account run history before considering another order. Use the buyer guide’s maxTotalChargeUsd=1 run setting. A completed supported report costs USD 1. Check applicable platform usage and post-run retrieval costs before ordering.",
+        "description": "Submit only under the buyer's existing spending authority after checking the current offer and configuring Restricted access for the run and its storage. Send once and persist data.id. A reused requestId does not deduplicate orders. If the response is lost, reconcile account run history before considering another order. Use the buyer guide’s maxTotalChargeUsd=1 run setting. A completed supported report costs USD 1. Use getWebhookOffer to confirm current terms. Check the buyer’s allowance for post-run storage and retrieval separately.",
         "x-openai-isConsequential": true,
         "parameters": [
           {

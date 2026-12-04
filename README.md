@@ -1,18 +1,18 @@
 # Stripe Checkout webhook reconciliation
 
-Did a Stripe Checkout event arrive twice? Did your workflow record one fulfilment, two, or none by the deadline? Compare normalized `checkout.session.completed` deliveries with your fulfilment records. The report identifies repeated deliveries, possible duplicate effects, missing observations by your cutoff, and gaps in the evidence you supplied.
+Did Checkout complete with no fulfilment recorded by your deadline? Did a retried delivery produce two fulfilments? You can investigate the first question with one observed Checkout delivery and merchant records complete through your cutoff. Compare normalized `checkout.session.completed` deliveries with your fulfilment records. The report identifies repeated deliveries, possible duplicate effects, missing observations by your cutoff, and gaps in the evidence you supplied.
 
-**Price:** $1 per completed supported real report, including a no-issue or inconclusive report. Apify platform usage is separate. This service analyzes supplied records; it never connects to Stripe, retries a payment, replays a webhook or triggers fulfilment.
+**A completed supported report costs $1**, including a no-issue or inconclusive result. On 4 December 2026, the Store included the platform costs for running the Actor in that price. Your plan may charge separately for storage and retrieval after the run. [Current Apify pricing](https://apify.com/satisfied_laptop/webhook-incident-reconciliation/pricing) This service analyzes supplied records; it never connects to Stripe, retries a payment, replays a webhook or triggers fulfilment.
 
 [Open the Actor and input schema](https://apify.com/satisfied_laptop/webhook-incident-reconciliation) · [Connect your agent via MCP](https://apify.com/satisfied_laptop/webhook-incident-reconciliation/api/mcp)
 
-Agents investigating a repeated Stripe Checkout event can [inspect or import the report’s OpenAPI definition](https://raw.githubusercontent.com/anytine123/webhook-incident-reconciliation-guide/main/openapi.json). Reading it is free. A completed supported report costs $1. Apify platform fees may apply.
+Agents can check the current offer without an Apify token before deciding whether to order. The public Actor metadata lists the effective event price. If it omits the platform-usage setting, use the Store pricing tab above. [Read the public offer](https://api.apify.com/v2/actors/hdt5vxJrFT8dwlaIf) · [Import the report’s OpenAPI definition](https://raw.githubusercontent.com/anytine123/webhook-incident-reconciliation-guide/main/openapi.json)
 
 ### Prepare a Stripe Checkout incident
 
 [Download the free CSV preparation kit](https://github.com/anytine123/webhook-incident-reconciliation-guide/releases/tag/buyer-kit-v1) if you have Checkout delivery logs and the corresponding fulfilment records. The kit includes a fictional example and runs locally. It prepares the input without uploading data or starting an order.
 
-For a real incident, review the prepared input, enable Restricted access and authorize one report. The product fee is $1 per completed supported report, including a no-issue or inconclusive result. Apify platform usage may apply.
+For a real incident, review the prepared input, enable Restricted access and authorize one report. The $1 fee also applies to a completed no-issue or inconclusive report.
 
 ## Try the mock quickstart
 
@@ -30,11 +30,11 @@ The mock uses synthetic input and needs no API key, network access or payment. I
 - A delayed receipt that is retrieved with GETs from the same original store.
 - An ambiguous POST that stops after one attempt. Recover the original run ID before considering another real order.
 
-For real orders, a supported completed report costs US$1. Apify platform fees may apply.
+A real order uses the current offer above.
 
 ## Inspect the fixed example
 
-The example has two deliveries for the same checkout event and one successful effect. Run the exact unchanged input below to inspect the demonstration: it requests zero product-fee events. Platform usage may still apply. Its result is one `SYNTHETIC_EXAMPLE` dataset row, not a paid `REPORT` or `OUTPUT` receipt. Modified inputs with `exampleOnly: true` are refused.
+The example has two deliveries for the same checkout event and one successful effect. Run the exact unchanged input below to inspect the demonstration: it requests zero product-fee events. Check your plan’s post-run storage and retrieval terms. Its result is one `SYNTHETIC_EXAMPLE` dataset row, not a paid `REPORT` or `OUTPUT` receipt. Modified inputs with `exampleOnly: true` are refused.
 
 ```json
 {
