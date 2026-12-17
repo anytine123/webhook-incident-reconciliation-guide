@@ -12,6 +12,8 @@ Agents can check the current offer without an Apify token before deciding whethe
 
 [Download the free CSV preparation kit](https://github.com/anytine123/webhook-incident-reconciliation-guide/releases/tag/buyer-kit-v1) if you have Checkout delivery logs and the corresponding fulfilment records. The kit includes a fictional example and runs locally. It prepares the input without uploading data or starting an order.
 
+Want help checking a real missing order? [Opt in to the free local trial](https://github.com/anytine123/webhook-incident-reconciliation-guide/issues/new?title=Missing-order%20trial). Say whether you have an observed completed Checkout delivery, complete order or entitlement records through a passed cutoff, and a way to match the records to the same Checkout Session. Keep incident records, IDs and credentials private. The hosted report is optional and costs $1 when completed.
+
 For a real incident, review the prepared input, enable Restricted access and authorize one report. The $1 fee also applies to a completed no-issue or inconclusive report.
 
 ## Try the mock quickstart
