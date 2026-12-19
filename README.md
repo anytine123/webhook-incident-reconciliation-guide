@@ -4,6 +4,8 @@ Did Checkout complete with no fulfilment recorded by your deadline? Did a retrie
 
 **A completed supported report costs $1**, including a no-issue or inconclusive result. On 4 December 2026, the Store included the platform costs for running the Actor in that price. Your plan may charge separately for storage and retrieval after the run. [Current Apify pricing](https://apify.com/satisfied_laptop/webhook-incident-reconciliation/pricing) This service analyzes supplied records; it never connects to Stripe, retries a payment, replays a webhook or triggers fulfilment.
 
+**Was the file sent?** [Try the free dispatch check](https://github.com/anytine123/webhook-incident-reconciliation-guide/releases/tag/dispatch-check-v1) before resending a digital order. Extract the ZIP and open **Check dispatch.html** locally. Choose answers without uploading records. The check cannot send files or start a paid report.
+
 [Open the Actor and input schema](https://apify.com/satisfied_laptop/webhook-incident-reconciliation) · [Connect your agent via MCP](https://apify.com/satisfied_laptop/webhook-incident-reconciliation/api/mcp)
 
 Agents can check the current offer without an Apify token before deciding whether to order. The public Actor metadata lists the effective event price. If it omits the platform-usage setting, use the Store pricing tab above. [Read the public offer](https://api.apify.com/v2/actors/hdt5vxJrFT8dwlaIf) · [Import the report’s OpenAPI definition](https://raw.githubusercontent.com/anytine123/webhook-incident-reconciliation-guide/main/openapi.json)
